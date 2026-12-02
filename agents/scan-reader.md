@@ -64,11 +64,21 @@ say so in the report and keep the list in your messages instead.
   `https://www.familysearch.org/search/film/<DGS>?i=<n-1>`. Go on with the
   viewer's next-image button, not by address: a reload opens the index panel
   again and loses the zoom.
+- Close the «Image Index» panel as soon as the first image is open, and
+  again after every reload. Your reading comes from the scan, not from the
+  index; use the index only if the brief says so.
 - To find your way around, take a `screenshot` with `scale: 0.4`.
 - Read letters only from a `zoom` of the region you need, at full resolution.
   Never decide a name from a scaled screenshot.
 - Put predictable steps (next image, wait, zoom of the same regions) into one
   `browser_batch`.
+
+**Screenshots that hang.** If a `screenshot` or `zoom` times out, wait 10 s
+and retry once in the same tab. If it fails again, stop: do not reload, open
+other tabs or resize the window. The usual cause is a minimised Chrome window
+or a screen that is off, and only the person can fix that. Write in the first
+line of the report «Браузер не віддає знімків: вікно Chrome згорнуте або екран
+вимкнений?», then what was read and «Лишилося: …».
 
 **Reminder to hand over.** If a message says you have taken many screenshots,
 finish the current scan, update the notes file and return the report with

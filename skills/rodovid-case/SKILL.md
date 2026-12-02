@@ -43,7 +43,8 @@ affected claims stay at a lower level.
   (images done / not done / only partly legible). Parallel sub-agents are
   fine only for sources that need no browser (Commons PDFs, attached files,
   xlsx indexes). While a sub-agent works in the browser, tell the person not
-  to use FamilySearch there; if they mention another research chat running in
+  to use FamilySearch there, to keep the Chrome window open (not minimised)
+  and the screen on: otherwise screenshots hang. If they mention another research chat running in
   the same browser, warn that both will be slower and may disconnect.
 - **The main session coordinates.** Searching online indexes, reading scans
   and verifying are done by agents: `index-searcher`, `scan-reader`,
@@ -155,6 +156,15 @@ turn limit and there is no report): read its notes file, then start a
 row says «not read»), with a new notes file, up to a full block. Do not resume the old agent — its context is
 already full — and do not read the rest yourself. Images only partly legible
 go to «Що лишилося» for a re-read.
+
+**Exception: the browser was the reason** (screenshots hang, the extension is
+disconnected), or the reader read no new image. Do not start another agent:
+it would fail the same way. Ask the person to restore the Chrome window and
+keep the screen on, and start the new reader only after their answer. This
+holds for `evidence-verifier` and `index-searcher` too.
+
+**An `index-searcher` that came back without a report:** read its table file
+and start a new one with only the queries that were not run.
 
 ## 4. Verify — mandatory
 For every claim the answer depends on, and every claim proposed for the

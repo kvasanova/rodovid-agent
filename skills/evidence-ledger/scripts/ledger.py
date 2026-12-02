@@ -25,7 +25,9 @@ Gate for `confirmed`:
     is not a scan);
   * read_by is filled in;
   * checked_by is filled in and differs from read_by — the person who read the
-    scan cannot be the one who confirms it.
+    scan cannot be the one who confirms it;
+  * checked_by does not say the check was not blind or «не незалежне» (both
+    readings by the same model).
 If the gate fails, the claim is refused with the reason; record it as
 `probable` and run the verifier.
 
@@ -69,6 +71,9 @@ SHEET = "Докази"
 NOT_BLIND = __import__("re").compile(
     r"не\s*сліп|не\s*слеп|not\s*blind|бачив\s*індекс|бачила\s*індекс|saw\s*the\s*index|"
     r"знав\s*попереднє|знала\s*попереднє", __import__("re").I)
+# two readings by the same model agree, but do not confirm
+NOT_INDEPENDENT = __import__("re").compile(
+    r"не\s*незалежн|not\s*independent", __import__("re").I)
 
 
 class GateError(SystemExit):
@@ -105,6 +110,10 @@ def gate(c: dict):
         if NOT_BLIND.search(str(c["checked_by"])):
             raise GateError(f"Перевірка не сліпа («{c['checked_by']}») — максимум «ймовірно»: "
                             f"{c.get('claim')}")
+        if NOT_INDEPENDENT.search(str(c["checked_by"])):
+            raise GateError(f"Друге читання не незалежне («{c['checked_by']}») — максимум «ймовірно», "
+                            "доки вирішальні слова не прочитає людина або інша модель; тоді замініть "
+                            f"позначку через --checked-by: {c.get('claim')}")
     if lvl in ("probable", "hypothesis", "not_found") and not c.get("source"):
         raise GateError(f"Потрібне джерело (де шукали / на чому тримається): {c.get('claim')}")
 
@@ -238,6 +247,12 @@ def summary(path):
     if waiting:
         print("\nЧекають верифікатора (скан прочитав один читач):")
         for r in waiting:
+            print(f"  {r['id']} {r['person']}: {r['claim']}  [{r.get('image') or r.get('link')}]")
+    person = [r for r in rows if r["level"] == "ймовірно"
+              and NOT_INDEPENDENT.search(str(r.get("checked_by") or ""))]
+    if person:
+        print("\nЧекають прочитання людиною (обидва читання — тією самою моделлю):")
+        for r in person:
             print(f"  {r['id']} {r['person']}: {r['claim']}  [{r.get('image') or r.get('link')}]")
     weak = [r for r in rows if r["level"] == "гіпотеза" and str(r.get("tree") or "").lower() not in ("", "ні", "no")]
     if weak:

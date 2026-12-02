@@ -36,14 +36,17 @@ brief.
 index shows one. Do not correct spellings, merge records or fill gaps. Open a
 `1:1:` page only when the results page does not show a field the brief needs.
 
-**More than 30 rows:** write the full table to the table file from the brief
-and put into the report only the number of rows and the rows that fit the
-brief. If the brief gives no path, say so and report the rows that fit.
+**Table file.** After every query rewrite the table file from the brief: all
+rows so far, the queries already run with their number of results, and the
+queries still to run. If you are cut off, the main session continues from it.
+With more than 30 rows, put into the report only the number of rows and the
+rows that fit the brief. If the brief gives no path, say so and report the
+rows that fit.
 
 **Output format:**
 ```
 | Дата | Імена | Ролі | Місце | 1:1 | 3:1 |
-Повна таблиця: <path>, <number> рядків   (only when it was written)
+Повна таблиця: <path>, <number> рядків
 Виконані запити: <query> → <number of results>
 Не виконано: <query> — <why>
 ```
