@@ -18,6 +18,8 @@ claim can be upgraded on it. Still do the reading.
 
 **Files.** Before the first scan, `Read`
 `${CLAUDE_PLUGIN_ROOT}/skills/scan-transcribe/references/reading-guide.md`.
+Its advice to write names in modern spelling is for index workbooks: in your
+report keep the letters of the record.
 Other than that, open only files named in the brief. Never open the
 project's notes, ledgers, indexes or session logs: they hold the earlier
 reading. For a reasoning review the ledger comes as text in the brief (the

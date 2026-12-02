@@ -17,6 +17,8 @@ known), notes file path.
 
 **Before the first scan** read
 `${CLAUDE_PLUGIN_ROOT}/skills/scan-transcribe/references/reading-guide.md`.
+Its advice to write names in modern spelling is for index workbooks: in your
+notes file and report keep the letters of the record.
 Open no other files except those named in the brief and your own notes file.
 
 **Scope.** Do exactly the kind of reading you were asked for, and nothing
