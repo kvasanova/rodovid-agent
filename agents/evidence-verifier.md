@@ -63,7 +63,7 @@ A. **Blind re-reading.** For each image reference given, read the
      the output if you know it.
    - For every decisive entry take one `zoom` of the decisive words with
      `save_to_disk: true` and give the path in the report («Фрагмент:
-     <path>»), so that the person can read the same words.
+     <path>»), so that the person can compare the transcription with it.
    - If you were also given an earlier reading, report every field
      where yours differs under «Розбіжності для людини» with both readings
      side by side; do not decide which is right.

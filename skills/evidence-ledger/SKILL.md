@@ -54,7 +54,7 @@ not enough.
 
 | Level | Colour | Use when |
 |---|---|---|
-| `confirmed` · підтверджено | green E2EFDA | Read on the original scan **and** independently re-read: blind, by a different model than the first (evidence-verifier agent), or by the person |
+| `confirmed` · підтверджено | green E2EFDA | Read on the original scan **and** independently re-read: blind, by a different model than the first (evidence-verifier agent), or the person compared the transcription with the scan and agreed |
 | `probable` · ймовірно | yellow FFF2CC | Scan read by one reader, or twice by the same model; or a key word is uncertain (?); or identity rests on several independent indirect matches; or **index only** (ceiling for index-only claims) |
 | `hypothesis` · гіпотеза | orange FCE4D6 | Inference by elimination or from a single match; **records that contradict each other** (state both in the reasoning) |
 | `not_found` · не знайдено | red F4CCCC | Searched and not found — state where, and whether that source is complete |
@@ -66,8 +66,8 @@ reasoning; an unknown with no record is `not_found` with the list of places
 searched.
 
 A claim read on a scan by one agent stays `probable` until the verifier
-re-reads it blind on a different model, or the person reads the decisive
-words on the scan. When the verifier ran on the same model as the first
+re-reads it blind on a different model, or the person compares the
+transcription of the decisive words with the scan and agrees. When the verifier ran on the same model as the first
 reader and agreed, the claim stays `probable` with `checked_by` «друге
 читання: Opus, не незалежне» (name the model that read). If the verifier cannot run in this session, say so in
 the report and leave the claim at `probable` — never upgrade on a single

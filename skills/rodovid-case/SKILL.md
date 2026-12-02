@@ -188,9 +188,14 @@ long it takes (about 2–3 minutes per scan).
   `checked_by: evidence-verifier`.
 - Agreement on the same model (Opus and Opus) → `probable`, with
   `checked_by` «друге читання: Opus, не незалежне». It becomes `confirmed`
-  when the person has read the decisive words on the scan. Show them the
-  saved fragment («Фрагмент: …» in the verifier's report) and the scan link
-  **without any reading**, get their reading, and only then compare. Ask
+  when the person has compared the decisive words with the scan. Show them
+  the saved fragment («Фрагмент: …» in the verifier's report), the scan link
+  and, next to it, the transcription of those words line by line, in the
+  spelling of the record, with unsure words marked (?). Ask whether each line
+  matches; where two readings differ, show both and ask which one fits, or
+  neither. Never ask the person to read old handwriting from nothing. A clear
+  yes → `confirmed`, `checked_by` «людина, звірено транскрипцію з фрагментом».
+  «Не видно» or «не знаю» is not a yes: the record stays `probable`. Ask
   only about the records the conclusion rests on. The person may put it off:
   the search goes on, the record stays `probable` and goes to «Що
   лишилося».
