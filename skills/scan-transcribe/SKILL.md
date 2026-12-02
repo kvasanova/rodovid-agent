@@ -31,17 +31,17 @@ metadata:
   not open may belong to the person or to another chat — leave them open.
 - **One reader per browser.** At most one agent works in a given browser at
   a time — you or one sub-agent. Several agents in one Chrome caused repeated
-  disconnects. Read long ranges as sequential blocks with a checkpoint list
+  disconnects. Read long ranges as sequential blocks, each with a notes file
   (images done / not done / only partly legible). Parallel sub-agents are
   fine only for sources that need no browser (Commons PDFs, attached files,
   xlsx indexes). While a sub-agent works in the browser, tell the person not
   to use FamilySearch there; if they mention another research chat running in
   the same browser, warn that both will be slower and may disconnect.
 - **Levels.** Only підтверджено / ймовірно / гіпотеза / не знайдено.
-  «Підтверджено» needs a blind second reading
-  by a different model than the first (evidence-verifier), or by the person.
-  One reading, however clear, or two by the same model, is at most
-  «ймовірно» — in reports and in proposals for the tree alike.
+  «Підтверджено» needs a blind second reading by a different model than the
+  first (evidence-verifier), or by the person. One reading, however clear,
+  or two by the same model, is at most «ймовірно» — in reports and in
+  proposals for the tree alike.
 
 
 Read `references/reading-guide.md` before the first scan of a session,
@@ -163,12 +163,9 @@ where most of the cost went into reading that could not change the answer.
 - **Targeted second reading.** The blind second reader gets the image and
   the line numbers (or «all surnames beginning with Т, Б, С on this
   page»), not «transcribe the page again».
-- **One block, one agent.** Up to 20 scans of a metric book, up to 10 of a
-  confession register, revision list or скоропис, up to 50 for heading-only
-  mapping. Every zoomed image stays in the agent's context and makes each
-  later step dearer, so a fresh agent per block is cheaper than one long
-  agent. Give each agent a notes file path; it updates the file after every
-  scan, so an interruption costs one scan. One task per agent.
+- **One block, one agent.** Every zoomed image stays in the agent's context
+  and makes each later step dearer, so a fresh agent per block is cheaper
+  than one long agent. One task per agent. See «Long ranges».
 - **Running text last.** Deeds, wills and court extracts cost the most per
   image and rarely name a father. Look for the case's own register of
   documents first; read continuously only with the person's approval.
@@ -177,16 +174,16 @@ where most of the cost went into reading that could not change the answer.
 
 ## Long ranges
 
-Read long ranges (dozens to hundreds of images) as **sequential blocks** of
-the sizes above, one reader at a time in the browser: one `scan-reader` in
-the background (or a general-purpose agent with the instructions from the
-plugin's `agents/scan-reader.md`), a new one for each block. Do not run
-several readers in the same Chrome — in practice that caused disconnects and
-lost tabs. The reader writes its notes file after every scan: images read,
-records found, images only partly legible. A dropped connection then costs
-one scan, not the block. Readers may run in parallel only on sources that need no browser
-(attached files, Commons PDFs, saved tiles). Send every finding a conclusion depends on
-to the `evidence-verifier` for an independent second reading.
+Read long ranges (dozens to hundreds of images) as **sequential blocks**, one
+`scan-reader` at a time in the background (or a general-purpose agent with
+the instructions from the plugin's `agents/scan-reader.md`), a new one for
+each block. The block sizes are in that agent's description. Give each reader
+a notes file path: it updates the file after every scan (images read, records
+found, images only partly legible), so a dropped connection costs one scan,
+not the block. Readers may run in parallel only on sources that need no
+browser (attached files, Commons PDFs, saved tiles). Send every finding a
+conclusion depends on to the `evidence-verifier` for an independent second
+reading.
 
 ## Getting enough resolution
 
@@ -203,7 +200,7 @@ to the `evidence-verifier` for an independent second reading.
   then give all readers the same tile files. Readers of saved tiles may run
   in parallel; the one-reader-per-browser rule applies only to capturing.
 - If letters still merge, mark the page «частково читається» in the
-  checkpoint list and the case note, and do not draw conclusions from it;
+  notes file and the case note, and do not draw conclusions from it;
   the verifier or the person can re-read it later.
 
 ## Copying citations

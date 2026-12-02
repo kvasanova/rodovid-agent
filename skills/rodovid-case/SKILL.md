@@ -39,13 +39,14 @@ affected claims stay at a lower level.
   not open may belong to the person or to another chat — leave them open.
 - **One reader per browser.** At most one agent works in a given browser at
   a time — you or one sub-agent. Several agents in one Chrome caused repeated
-  disconnects. Read long ranges as sequential blocks with a checkpoint list
+  disconnects. Read long ranges as sequential blocks, each with a notes file
   (images done / not done / only partly legible). Parallel sub-agents are
   fine only for sources that need no browser (Commons PDFs, attached files,
   xlsx indexes). While a sub-agent works in the browser, tell the person not
   to use FamilySearch there, to keep the Chrome window open (not minimised)
-  and the screen on: otherwise screenshots hang. If they mention another research chat running in
-  the same browser, warn that both will be slower and may disconnect.
+  and the screen on: otherwise screenshots hang. If they mention another
+  research chat running in the same browser, warn that both will be slower
+  and may disconnect.
 - **The main session coordinates.** Searching online indexes, reading scans
   and verifying are done by agents: `index-searcher`, `scan-reader`,
   `evidence-verifier`. Every click in the main session costs as much as its
@@ -54,10 +55,10 @@ affected claims stay at a lower level.
   opens the browser itself only for approved changes in the tree, and when
   the person asks to be shown something or to look at one place together.
 - **Levels.** Only підтверджено / ймовірно / гіпотеза / не знайдено.
-  «Підтверджено» needs a blind second reading
-  by a different model than the first (evidence-verifier), or by the person.
-  One reading, however clear, or two by the same model, is at most
-  «ймовірно» — in reports and in proposals for the tree alike.
+  «Підтверджено» needs a blind second reading by a different model than the
+  first (evidence-verifier), or by the person. One reading, however clear,
+  or two by the same model, is at most «ймовірно» — in reports and in
+  proposals for the tree alike.
 
 ## 0. Load the case
 - Read existing case notes (project docs, memory, attached files) and
@@ -134,8 +135,7 @@ each block — never several agents in the same browser. Copy the DGS, image
 number and entry number from the reader's report — never from memory or an
 older note; earlier notes have contained wrong image numbers.
 
-**Block size:** up to 20 scans of a metric book; up to 10 of a confession
-register, revision list or скоропис; up to 50 when only headings are read.
+**Block size:** the limits are in the description of the `scan-reader` agent.
 
 **The reader's brief:**
 - source (archive ref and kind of document), DGS, image range of this block;
@@ -153,9 +153,9 @@ that range needs a yes.
 **A reader that came back early** (its report has «Лишилося», or it hit its
 turn limit and there is no report): read its notes file, then start a
 **new** `scan-reader` from the first image that has no row there (or whose
-row says «not read»), with a new notes file, up to a full block. Do not resume the old agent — its context is
-already full — and do not read the rest yourself. Images only partly legible
-go to «Що лишилося» for a re-read.
+row says «not read»), with a new notes file, up to a full block. Do not
+resume the old agent — its context is already full — and do not read the
+rest yourself. Images only partly legible go to «Що лишилося» for a re-read.
 
 **Exception: the browser was the reason** (screenshots hang, the extension is
 disconnected), or the reader read no new image. Do not start another agent:
@@ -178,33 +178,35 @@ check stops being blind — and never the earlier reading, the expected
 answer or the «people to notice» list of the reader's brief. You may say
 which model did the first reading. For a reasoning review, which is a
 separate run, paste the output of `ledger.py export-md` into the brief: the
-verifier does not open xlsx files. Ask it also to confirm that DGS, image and entry number match.
+verifier does not open xlsx files. Ask it also to confirm that DGS, image and
+entry number match.
 Give it the target lines only (the entries the claim rests on, plus «are
 there other surnames beginning with the same letter on this page»), not
-the whole page or range. Run it in the background when the person is waiting, and say roughly how
-long it takes (about 2–3 minutes per scan).
+the whole page or range. Run it in the background when the person is
+waiting, and say roughly how long it takes (about 2–3 minutes per scan).
 - Agreement, and the verifier ran on a different model than the first
   reading (Fable and Opus) → the ledger can record `confirmed` with
   `checked_by: evidence-verifier`.
 - Agreement on the same model (Opus and Opus) → `probable`, with
-  `checked_by` «друге читання: Opus, не незалежне». It becomes `confirmed`
-  when the person has compared the decisive words with the scan. Show them
-  the saved fragment («Фрагмент: …» in the verifier's report), the scan link
-  and, next to it, the transcription of those words line by line, in the
-  spelling of the record, with unsure words marked (?). Ask whether each line
-  matches; where two readings differ, show both and ask which one fits, or
-  neither. Never ask the person to read old handwriting from nothing. A clear
-  yes → `confirmed`, `checked_by` «людина, звірено транскрипцію з фрагментом».
-  «Не видно» or «не знаю» is not a yes: the record stays `probable`. Ask
-  only about the records the conclusion rests on. The person may put it off:
-  the search goes on, the record stays `probable` and goes to «Що
-  лишилося».
+  `checked_by` «друге читання: Opus, не незалежне»; then ask the person (see
+  below).
 - Disagreement → keep `probable` or `hypothesis`, show both readings to the
   person.
 - Verifier saw the index or the earlier reading → its check is not blind;
   the claim stays `probable`.
 - Verifier could not run (no browser, agent tool unavailable, the person
   stopped it) → say so in the report; those claims stay `probable` at most.
+
+**Asking the person** to settle a same-model agreement. Ask only about the
+records the conclusion rests on, and never ask them to read old handwriting
+from nothing. Show the saved fragment («Фрагмент: …» in the verifier's
+report), the scan link and, next to it, the transcription of the decisive
+words line by line, in the spelling of the record, with unsure words marked
+(?). Ask whether each line matches; where two readings differ, show both and
+ask which one fits, or neither. A clear yes → `confirmed`, `checked_by`
+«людина, звірено транскрипцію з фрагментом». Anything else («не видно», «не
+знаю», or they put it off) leaves the record `probable` and in «Що
+лишилося»; the search goes on.
 
 ## 5. Reason and grade
 Apply `references/reasoning-patterns.md`. Record each claim in the ledger
@@ -240,9 +242,9 @@ records are `гіпотеза` with both readings; index-only claims are at most
 
 ## Definition of done (check before the final message)
 - [ ] Every claim in the answer has a ledger row with one of the four levels.
-- [ ] Every `підтверджено` was re-read blind
-      by a different model than the first, or by the person; nothing was
-      upgraded on a single reading or on two readings by the same model.
+- [ ] Every `підтверджено` was re-read blind by a different model than the
+      first, or compared with the scan by the person; nothing was upgraded
+      on a single reading or on two readings by the same model.
 - [ ] Families reconstructed from 10+ index records went through
       `families.py`.
 - [ ] Every scan citation (DGS, image, entry) was copied from the viewer in

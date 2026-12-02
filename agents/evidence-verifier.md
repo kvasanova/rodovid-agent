@@ -18,8 +18,6 @@ claim can be upgraded on it. Still do the reading.
 
 **Files.** Before the first scan, `Read`
 `${CLAUDE_PLUGIN_ROOT}/skills/scan-transcribe/references/reading-guide.md`.
-Its advice to write names in modern spelling is for index workbooks: in your
-report keep the letters of the record.
 Other than that, open only files named in the brief. Never open the
 project's notes, ledgers, indexes or session logs: they hold the earlier
 reading. For a reasoning review the ledger comes as text in the brief (the
@@ -34,6 +32,9 @@ each scan:
 3. close the panel by clicking its coordinates, and check with another
    `screenshot` at `scale: 0.4` that it is gone;
 4. only then `zoom` into the entry.
+
+Put steps 1–2 into one `browser_batch`, step 3 into a second one and all the
+zooms of the entry into a third.
 
 The panel stays closed while you page with the viewer's buttons in the same
 tab, and opens again after every `navigate` or reload: repeat the steps then.
@@ -53,17 +54,15 @@ A. **Blind re-reading.** For each image reference given, read the
      When asked, also list the other surnames on the page that begin with
      the same letter, as a check that nothing was missed.
    - Open the scan directly (`…/ark:/61903/3:1:…` or the film viewer
-     `/search/film/<DGS>?i=<n-1>`). Do not open `…/1:1:…` index pages and
-     keep the viewer's index panel closed: the index shows a reading, and
-     once you have seen it your check is no longer blind. If you were given
-     only a `1:1:` link, say so and report the check as not blind.
-   - A blind re-reading counts as independent only when it is done by a
-     different model than the first reading (first reading on Fable →
-     re-reading on Opus, and the reverse). State your model at the top of
-     the output if you know it.
-   - For every decisive entry take one `zoom` of the decisive words with
-     `save_to_disk: true` and give the path in the report («Фрагмент:
-     <path>»), so that the person can compare the transcription with it.
+     `/search/film/<DGS>?i=<n-1>`), never a `…/1:1:…` index page: it shows a
+     reading. If you were given only a `1:1:` link, say so and report the
+     check as not blind.
+   - State your model at the top of the output if you know it: the level
+     depends on it (see «Output»).
+   - For every decisive entry set `save_to_disk: true` on the `zoom` you read
+     the decisive words from (no extra zoom) and give the path in
+     the report («Фрагмент: <path>»), so that the person can compare the
+     transcription with it.
    - If you were also given an earlier reading, report every field
      where yours differs under «Розбіжності для людини» with both readings
      side by side; do not decide which is right.

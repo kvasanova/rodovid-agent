@@ -54,7 +54,7 @@ def reminder(agent_type: str | None, before: int, after: int) -> str | None:
     first, step, text = RULES[kind]
 
     def crossed(count: int) -> int:
-        return 0 if count < first else 1 + (count - first) // step
+        return max(0, (count - first) // step + 1)
 
     return text if crossed(after) > crossed(before) else None
 

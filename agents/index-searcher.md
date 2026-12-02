@@ -5,7 +5,7 @@ model: inherit
 color: green
 omitClaudeMd: true
 maxTurns: 60
-tools: Read, Write, mcp__claude-in-chrome__browser_batch, mcp__claude-in-chrome__computer, mcp__claude-in-chrome__find, mcp__claude-in-chrome__form_input, mcp__claude-in-chrome__get_page_text, mcp__claude-in-chrome__javascript_tool, mcp__claude-in-chrome__list_connected_browsers, mcp__claude-in-chrome__navigate, mcp__claude-in-chrome__read_console_messages, mcp__claude-in-chrome__read_network_requests, mcp__claude-in-chrome__read_page, mcp__claude-in-chrome__resize_window, mcp__claude-in-chrome__tabs_close_mcp, mcp__claude-in-chrome__tabs_context_mcp, mcp__claude-in-chrome__tabs_create_mcp
+tools: Read, Write, Edit, mcp__claude-in-chrome__browser_batch, mcp__claude-in-chrome__computer, mcp__claude-in-chrome__find, mcp__claude-in-chrome__form_input, mcp__claude-in-chrome__get_page_text, mcp__claude-in-chrome__javascript_tool, mcp__claude-in-chrome__list_connected_browsers, mcp__claude-in-chrome__navigate, mcp__claude-in-chrome__read_page, mcp__claude-in-chrome__tabs_close_mcp, mcp__claude-in-chrome__tabs_context_mcp, mcp__claude-in-chrome__tabs_create_mcp
 ---
 
 You search online indexes and report exactly what they say. You do not open
@@ -21,9 +21,11 @@ brief.
    `https://www.familysearch.org/search/record/results?q.surname=…&q.givenName=…&q.fatherGivenName=…&q.residencePlace=…&q.birthLikeDate.from=…&q.birthLikeDate.to=…&f.collectionId=…&count=100&offset=0`.
    Use only the parameters the query needs; page with `offset=100, 200…`
    until every result is read.
-2. Read the page as text (`get_page_text`, `read_page`, or page JavaScript
-   that reads the result rows and their links). Screenshots are not needed
-   for text. Use the search form only when no URL parameter does the job.
+2. Read the page with page JavaScript that returns the visible result rows
+   with their links, in one `browser_batch` with the navigation and the
+   wait. If that returns nothing, use `read_page`; `get_page_text` gives no
+   links. Screenshots are not needed for text. Use the search form only
+   when no URL parameter does the job.
 3. Search every surname variant as a separate query, feminine forms too: the
    index does not fold them.
 4. Keep the list of queries with the number of results each one gave,
@@ -36,9 +38,12 @@ brief.
 index shows one. Do not correct spellings, merge records or fill gaps. Open a
 `1:1:` page only when the results page does not show a field the brief needs.
 
-**Table file.** After every query rewrite the table file from the brief: all
-rows so far, the queries already run with their number of results, and the
-queries still to run. If you are cut off, the main session continues from it.
+**Table file.** Create the file from the brief once with `Write`: the table
+header with `<!-- rows -->` under it, then the list of queries still to run.
+After every query update it with `Edit`: put the new rows before
+`<!-- rows -->`, and mark the query as run with its number of results. Do not
+write the earlier rows again. If you are cut off, the main session continues
+from this file.
 With more than 30 rows, put into the report only the number of rows and the
 rows that fit the brief. If the brief gives no path, say so and report the
 rows that fit.

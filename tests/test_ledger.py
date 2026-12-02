@@ -37,6 +37,6 @@ def test_person_reading_replaces_the_mark(book):
 def test_summary_lists_rows_waiting_for_the_person(book, capsys):
     ledger.summary(book)
     out = capsys.readouterr().out
-    assert "Чекають прочитання людиною" in out
+    assert "Чекають звірки людиною" in out
     assert "E001 Третяк Яков" in out
     assert "Чекають верифікатора" not in out
