@@ -2,7 +2,7 @@
 name: source-map-ua
 description: "This skill should be used when planning where to look for an ancestor in Ukrainian (Russian Empire / Hetmanate era) records: which archive, fond, опис and справа, which years survive, what is digitized on FamilySearch, in the oblast archive that covers the place (e.g. ДАЧО for Chernihiv, ДАКО for Kyiv, ДАПО for Poltava) or in ЦДІАК, and what can only be ordered. Trigger on \"де шукати\", \"які джерела є\", \"карта джерел\", \"що є онлайн\", \"чи збереглися метрики\", \"ревізька казка\", \"сповідний розпис\", \"Румянцевський опис\", \"DGS\", \"каталог FamilySearch\", \"обласний архів\", \"ДАЧО\", \"ДАКО\", \"ДАПО\", \"ЦДІАК\", \"where are the records for\".\n"
 metadata:
-  version: "0.6.0"
+  version: "0.6.1-kvas.1"
 ---
 
 # Source map for Ukrainian genealogy
@@ -31,16 +31,17 @@ metadata:
   not open may belong to the person or to another chat — leave them open.
 - **One reader per browser.** At most one agent works in a given browser at
   a time — you or one sub-agent. Several agents in one Chrome caused repeated
-  disconnects. Read long ranges as sequential blocks with a checkpoint list
+  disconnects. Read long ranges as sequential blocks, each with a notes file
   (images done / not done / only partly legible). Parallel sub-agents are
   fine only for sources that need no browser (Commons PDFs, attached files,
   xlsx indexes). While a sub-agent works in the browser, tell the person not
   to use FamilySearch there; if they mention another research chat running in
   the same browser, warn that both will be slower and may disconnect.
 - **Levels.** Only підтверджено / ймовірно / гіпотеза / не знайдено.
-  «Підтверджено» needs a blind second reading (evidence-verifier or the
-  person). One reading, however clear, is at most «ймовірно» — in reports
-  and in proposals for the tree alike.
+  «Підтверджено» needs a blind second reading by a different model than the
+  first (evidence-verifier), or by the person. One reading, however clear,
+  or two by the same model, is at most «ймовірно» — in reports and in
+  proposals for the tree alike.
 
 
 Produce a **source map**: a table of every record series that could answer
