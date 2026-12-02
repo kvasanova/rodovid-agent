@@ -90,9 +90,8 @@ handwritten scan, by you or by a sub-agent:
   the same model, add «не незалежне». When no second reading was done for
   an entry a conclusion depends on, offer it as the next step.
 - **The main conversation is not switched.** Only sub-agents get another
-  model. When you read a handwritten scan yourself and this conversation
-  is not on Fable, tell the person once and hand the reading to a
-  `scan-reader` started on Fable.
+  model. The main conversation does not read handwritten ranges itself: it
+  hands them to a `scan-reader`.
 - A field both models read the same way is still one line of evidence from
   one source: the level rules above are unchanged.
 
@@ -163,10 +162,12 @@ where most of the cost went into reading that could not change the answer.
 - **Targeted second reading.** The blind second reader gets the image and
   the line numbers (or «all surnames beginning with Т, Б, С on this
   page»), not «transcribe the page again».
-- **One block, one agent.** 10–20 images per agent for entry reading, up
-  to 50 for heading-only mapping. Every zoomed image stays in the agent's
-  context and makes each later step dearer, so a fresh agent per block with
-  a notes file is cheaper than one long agent. One task per agent.
+- **One block, one agent.** Up to 20 scans of a metric book, up to 10 of a
+  confession register, revision list or скоропис, up to 50 for heading-only
+  mapping. Every zoomed image stays in the agent's context and makes each
+  later step dearer, so a fresh agent per block is cheaper than one long
+  agent. Give each agent a notes file path; it updates the file after every
+  scan, so an interruption costs one scan. One task per agent.
 - **Running text last.** Deeds, wills and court extracts cost the most per
   image and rarely name a father. Look for the case's own register of
   documents first; read continuously only with the person's approval.
@@ -176,13 +177,13 @@ where most of the cost went into reading that could not change the answer.
 ## Long ranges
 
 Read long ranges (dozens to hundreds of images) as **sequential blocks** of
-10–20 images (up to 50 for heading-only mapping), one reader at a time in the browser: you, or one `scan-reader`
-agent in the background (or a general-purpose agent with the instructions
-from the plugin's `agents/scan-reader.md`). Do not run several readers in the
-same Chrome — in practice that caused disconnects and lost tabs. After each
-block, record the checkpoint: images read, records found, images only
-partly legible. A dropped connection then costs one block, not the whole
-range. Readers may run in parallel only on sources that need no browser
+the sizes above, one reader at a time in the browser: one `scan-reader` in
+the background (or a general-purpose agent with the instructions from the
+plugin's `agents/scan-reader.md`), a new one for each block. Do not run
+several readers in the same Chrome — in practice that caused disconnects and
+lost tabs. The reader writes its notes file after every scan: images read,
+records found, images only partly legible. A dropped connection then costs
+one scan, not the block. Readers may run in parallel only on sources that need no browser
 (attached files, Commons PDFs, saved tiles). Send every finding a conclusion depends on
 to the `evidence-verifier` for an independent second reading.
 

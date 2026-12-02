@@ -38,9 +38,15 @@ image number field) and pressing the page's own buttons (e.g. «Следующи
 - Film viewer: `https://www.familysearch.org/search/film/<DGS>?i=<n-1>`;
   the image-number field accepts a number + Enter; next/previous buttons
   step through images. Zoom with the viewer and screenshot regions.
-- Split long ranges across several reader agents (e.g. 121–220, 221–320)
-  and record exactly which images each one finished; browser
-  connections drop.
+- Open the first image of a block by that address, then use the viewer's
+  next button: a reload opens the index panel again.
+- To find your way around, take a screenshot with `scale: 0.4`; read letters
+  only from a `zoom` of the needed region at full resolution.
+- Put predictable steps (next image, wait, zoom) into one `browser_batch`.
+- Read long ranges as sequential blocks, a new reader agent for each: up to
+  20 scans of a metric book, 10 of a confession register, revision list or
+  скоропис, 50 when only headings are read. Record exactly which images each
+  one finished; browser connections drop.
 
 ## Catalog work
 - `https://www.familysearch.org/search/catalog/<ID>` → list every item
