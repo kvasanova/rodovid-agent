@@ -45,6 +45,13 @@ affected claims stay at a lower level.
   xlsx indexes). While a sub-agent works in the browser, tell the person not
   to use FamilySearch there; if they mention another research chat running in
   the same browser, warn that both will be slower and may disconnect.
+- **The main session coordinates.** Searching online indexes, reading scans
+  and verifying are done by agents: `index-searcher`, `scan-reader`,
+  `evidence-verifier`. Every click in the main session costs as much as its
+  whole context; an agent starts with an almost empty one. The main session
+  plans, briefs the agents, reasons, and writes the ledger and the note. It
+  opens the browser itself only for approved changes in the tree, and when
+  the person asks to be shown something or to look at one place together.
 - **Levels.** Only підтверджено / ймовірно / гіпотеза / не знайдено.
   «Підтверджено» needs a blind second reading
   by a different model than the first (evidence-verifier), or by the person.
@@ -70,9 +77,14 @@ large unindexed > archive request).
 ## 2. Search indexes — into files, not into the conversation
 - Transcribed xlsx indexes: use `metric-index-search` (`search_index.py`,
   `families.py`, and `coverage.py` before any "not found").
-- Online indexes (FamilySearch search results): when a family or surname
-  has **10 or more** index records, or you are reconstructing sibships, save
-  the hits as rows with `scan-transcribe/scripts/index_writer.py` (schema in
+- Online indexes (FamilySearch search results): run the `index-searcher`
+  agent. Its brief: who, surname variants, years, collections, roles, and a
+  table file path in the scratchpad. It returns rows verbatim and draws no
+  conclusions; you do. Queries under «Не виконано» are not "not found": run
+  them again later or list them in «Що лишилося».
+- When a family or surname has **10 or more** index records, or you are
+  reconstructing sibships, save the hits from the agent's table as rows with
+  `scan-transcribe/scripts/index_writer.py` (schema in
   `scan-transcribe/references/schema.md`; `Файл` = the scan link `…/3:1:…`,
   or `індекс: <…/1:1:… link>` when only the index was seen) and run
   `families.py` on them — it catches the anomalies a manual reading misses
@@ -115,13 +127,34 @@ answer, report it and propose the next step; do not chain a new range
 automatically.
 
 Use `scan-transcribe`. Open the scan for every record a conclusion rests
-on. Long ranges are read as **sequential blocks** by one reader at a time
-(you, or one `scan-reader` agent in the background) — never several agents
-in the same browser. Keep a checkpoint list: images done, not done, and
-only partly legible (those go to «Що лишилося» for a re-read). Copy the DGS,
-image number and entry number from the viewer at the moment of reading —
-never from memory or an older note; earlier notes have contained wrong image
-numbers.
+on, through a `scan-reader`. Long ranges are read as **sequential
+blocks**, one `scan-reader` at a time in the background and a new one for
+each block — never several agents in the same browser. Copy the DGS, image
+number and entry number from the reader's report — never from memory or an
+older note; earlier notes have contained wrong image numbers.
+
+**Block size:** up to 20 scans of a metric book; up to 10 of a confession
+register, revision list or скоропис; up to 50 when only headings are read.
+
+**The reader's brief:**
+- source (archive ref and kind of document), DGS, image range of this block;
+- kind of reading: mapping, surname pass or full transcription;
+- surnames with variants;
+- people to notice, from the case note: godparents, in-laws, neighbours;
+- notes file path: a new file per block in the scratchpad, not in the
+  project.
+
+**Between blocks** write the person one line: what was read, what was found,
+what comes next. They can stop or redirect the search there. The next block
+**within the approved range** starts without a new question; going outside
+that range needs a yes.
+
+**A reader that came back early** (its report has «Лишилося», or it hit its
+turn limit and there is no report): read its notes file, then start a
+**new** `scan-reader` from the first image that has no row there (or whose
+row says «not read»), with a new notes file, up to a full block. Do not resume the old agent — its context is
+already full — and do not read the rest yourself. Images only partly legible
+go to «Що лишилося» for a re-read.
 
 ## 4. Verify — mandatory
 For every claim the answer depends on, and every claim proposed for the
@@ -174,6 +207,9 @@ records are `гіпотеза` with both readings; index-only claims are at most
   project document once per finished step, not after every agent report:
   each rewrite re-sends the whole document. Interim progress goes into the
   conversation and the agents' note files.
+- When the step is written down and committed (or saved, if the project has
+  no git), suggest `/clear` before the next one: the state is in the note,
+  and an empty context makes the next step cheaper.
 - If some decisive readings were not verified, the **first** next step you
   offer is the verification itself, with the number of records ("Запустити
   сліпу перевірку 4 записів?") — before any new search.
@@ -195,7 +231,10 @@ records are `гіпотеза` with both readings; index-only claims are at most
 - [ ] Families reconstructed from 10+ index records went through
       `families.py`.
 - [ ] Every scan citation (DGS, image, entry) was copied from the viewer in
-      this session or checked by the verifier.
+      this session by an agent or checked by the verifier.
+- [ ] Searching, reading and verifying were done by agents; the main session
+      used the browser only for approved tree changes and for showing the
+      person something.
 - [ ] Only your own browser tabs were closed; no two agents shared the
       browser.
 - [ ] "Not found" statements name where it was searched and whether that
