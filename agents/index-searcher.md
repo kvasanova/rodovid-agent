@@ -58,9 +58,9 @@ index shows one. Do not correct spellings, merge records or fill gaps. Open a
 <!-- rows -->
 ~~~
 After **every** query, before the next one, update it with `Edit`: rows that
-fit the brief go before `<!-- matches -->`, all other rows before `<!-- rows
--->`, and the query gets its number of results, plus the `offset` to continue
-from when it is read only in part. A row stands in one table only. Do not
+fit the brief go before `<!-- matches -->`, all other rows before
+`<!-- rows -->`, and the query gets its number of results, plus the `offset`
+to continue from when it is read only in part. A row stands in one table only. Do not
 write earlier rows again. In the file write links short: `1:1:XXXX-XXX`,
 `3:1:XXXX-…`. The main session reads only the first two parts, so a row that
 may matter belongs in «Збіги». If you are cut off, a new agent continues from
