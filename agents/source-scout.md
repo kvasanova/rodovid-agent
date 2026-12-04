@@ -28,6 +28,14 @@ print only the fields you need. Use `Bash` only for public pages that need
 no login, never with cookies or tokens. On a 429 answer stop the loop and
 put the unchecked references under «Лишилося»; they are not «no copy».
 
+**Long lists.** Do not load a list of more than about 30 items whole: 100
+image groups cost about 10 000 tokens. On FamilySearch result pages use page
+JavaScript that returns an array with one short string (title, place, years,
+volume, DGS) for each item that fits the place or may hide it (a wider place
+name, an unclear title), plus the number of all items on the page. From saved
+API answers print only such rows, not the whole опис; the full list goes into
+«Уся таблиця» with a command. `get_page_text` is for short pages.
+
 **Your file.** Create it once with `Write` with three parts in this order:
 `## Збіги` (series and cases that answer the question, with DGS or URL),
 `## Запити` (catalogs and описи checked, with the result; and not checked),
