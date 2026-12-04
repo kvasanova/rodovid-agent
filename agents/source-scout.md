@@ -24,7 +24,8 @@ source.
 
 **Batch lookups.** For the public Duck Inspector API use one `Bash` loop with
 `curl` and a 2 s pause: save the answers to files next to your own file and
-print only the fields you need. Use `Bash` only for public pages that need
+print the HTTP status and only the fields you need: a reference without a
+200 answer is unchecked, not «no copy». Use `Bash` only for public pages that need
 no login, never with cookies or tokens. On a 429 answer stop the loop and
 put the unchecked references under «Лишилося»; they are not «no copy».
 
@@ -72,7 +73,7 @@ first two parts. If the brief gives no path, say so in the report.
 3. Explicit gaps.
 4. A ranked list of next sources to read and of cases to request from the
    archive.
-5. `Файл: <path>`.
+5. `Файл: <path>; «Збіги»: <number> рядків`.
 6. `Лишилося: …` — what was not checked; leave the line out when everything
    was.
 

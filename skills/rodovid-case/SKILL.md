@@ -85,8 +85,10 @@ large unindexed > archive request).
   conclusions; you do. Queries under «Не виконано» are not "not found": run
   them again later or list them in «Що лишилося».
 - **Agent files stay out of your context.** When the report has come, work
-  from it; do not read the file again to see the same rows. If you need the
-  file, read only up to `## Уся таблиця`
+  from it; do not read the file again to see the same rows. But if «Збіги»
+  has more rows than the report shows, or the report does not say how many,
+  read that part before you conclude anything. If you need the file, read
+  only up to `## Уся таблиця`
   (`sed '/^## Уся таблиця/q' <file>`), and search the rest with `grep` for a
   name or a year. To keep a file, copy it with a command, not by reading and
   rewriting it.
@@ -100,6 +102,8 @@ large unindexed > archive request).
   or `індекс: <…/1:1:… link>` when only the index was seen) and run
   `families.py` on them. Pass the rows to `index_writer.py` with a command
   that takes them from the file; do not read the table into your context.
+  The file has short links: the command must put
+  `https://www.familysearch.org/ark:/61903/` before `3:1:…` and `1:1:…`.
   `families.py` catches the anomalies a manual reading misses
   (one mother under two fathers' names, a father too young for a child).
   Fewer records can stay in the case note's table.
@@ -175,10 +179,15 @@ it would fail the same way. Ask the person to restore the Chrome window and
 keep the screen on, and start the new reader only after their answer. This
 holds for `evidence-verifier`, `index-searcher` and `source-scout` too.
 
+**Exception: the site limited requests** (429, results stopped loading). Do
+not start another agent now: it would hit the same limit. Tell the person,
+and continue later or list what is left in «Що лишилося».
+
 **An `index-searcher` or `source-scout` that came back early** («Не
 виконано», «Лишилося», or no report): read its file up to `## Уся таблиця`
 and start a **new** agent with only what is left, and a new file. Within the
-approved plan this needs no new question.
+approved plan this needs no new question. The two exceptions above come
+first.
 
 ## 4. Verify — mandatory
 For every claim the answer depends on, and every claim proposed for the
