@@ -23,11 +23,11 @@ still have turns left: a report with «Лишилося» is worth more than one
 source.
 
 **Batch lookups.** For the public Duck Inspector API use one `Bash` loop with
-`curl` and a 2 s pause: save the answers to files next to your own file and
-print the HTTP status and only the fields you need: a reference without a
-200 answer is unchecked, not «no copy». Use `Bash` only for public pages that need
-no login, never with cookies or tokens. On a 429 answer stop the loop and
-put the unchecked references under «Лишилося»; they are not «no copy».
+`curl` and a 2 s pause. Save the answers to files next to your own file and
+print only the HTTP status and the fields you need. On a 429 answer stop the
+loop. A reference without a 200 answer is unchecked, not «no copy»: put it
+under «Лишилося». Use `Bash` only for public pages that need no login, never
+with cookies or tokens.
 
 **Long lists.** Do not load a list of more than about 30 items whole: 100
 image groups cost about 10 000 tokens. On FamilySearch result pages use page
@@ -40,15 +40,17 @@ API answers print only such rows, not the whole опис; the full list goes int
 **Your file.** Create it once with `Write` with three parts in this order:
 `## Збіги` (series and cases that answer the question, with DGS or URL),
 `## Запити` (catalogs and описи checked, with the result; and not checked),
-`## Уся таблиця` (every other case). Update it with `Edit` after every
-source; do not write earlier rows again. The main session reads only the
-first two parts. If the brief gives no path, say so in the report.
+`## Уся таблиця` (the other cases, as «Long lists» says). Update it with
+`Edit` after every source; do not write earlier rows again. The main
+session reads only the first two parts. If the brief gives no path, say so in
+the report.
 
 **Process:**
 1. Fix place and jurisdiction for each period (village → parish →
    povit/sotnia → governorate/regiment).
-2. Search FamilySearch catalog by place and by archive fond; list every
-   item: ф.-оп.-спр., title, years, DGS, item number.
+2. Search FamilySearch catalog by place and by archive fond; for each item
+   note ф.-оп.-спр., title, years, DGS, item number (more than about 30
+   items: see «Long lists»).
 3. Identify the oblast state archive that covers the place today (from
    the FamilySearch catalog's archive reference and archives.gov.ua; mind
    border changes), then check its catalogs and описи online; check ЦДІАК

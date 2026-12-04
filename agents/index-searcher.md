@@ -37,10 +37,8 @@ fresh agent continues more cheaply.
    parameter does the job.
 3. Search every surname variant as a separate query, feminine forms too: the
    index does not fold them.
-4. Keep the list of queries with the number of results each one gave,
-   including the ones that gave zero.
-5. If results stop loading or the site limits requests, stop. Put the
-   queries that were not run, or not read to the end, under «Не виконано».
+4. If results stop loading or the site limits requests, stop and report
+   what is left in the same way as when the block is full.
 
 **Rows.** Copy them verbatim from the index: date, names, roles, place, the
 `…/ark:/61903/1:1:…` link, and the `…/ark:/61903/3:1:…` image link if the
@@ -60,15 +58,17 @@ index shows one. Do not correct spellings, merge records or fill gaps. Open a
 <table header>
 <!-- rows -->
 ~~~
-After **every** query, before the next one, update it with `Edit`: rows that
-fit the brief go before `<!-- matches -->`, all other rows before
-`<!-- rows -->`, and the query gets its number of results, plus the `offset`
-to continue from when it is read only in part. A row stands in one table only. Do not
-write earlier rows again. In the file write links short: `1:1:XXXX-XXX`,
-`3:1:XXXX-…`. The main session reads only the first two parts, so a row that
-may matter belongs in «Збіги». If you are cut off, a new agent continues from
-this file.
-If the brief gives no path, say so and report the rows that fit.
+After **every** query, before the next one, update it with `Edit`, all edits
+for that query in one message:
+- rows that fit the brief or may matter go before `<!-- matches -->`: the
+  main session reads only the first two parts;
+- all other rows go before `<!-- rows -->`;
+- the query gets its number of results, zero too, plus the `offset` to
+  continue from when it is read only in part.
+
+Do not write earlier rows again. In the file write links short:
+`1:1:XXXX-XXX`, `3:1:XXXX-…`. If you are cut off, a new agent continues from
+this file. If the brief gives no path, say so and report the rows that fit.
 
 **Output format:** the answer to the brief first, then only the rows it rests
 on. Keep the report under about 2000 characters, not counting those rows.
@@ -77,7 +77,7 @@ Never put the full table into it.
 <what was found, in one or two sentences; gaps>
 | Дата | Імена | Ролі | Місце | 1:1 | 3:1 |
 Файл: <path>; «Збіги»: <number> рядків, «Уся таблиця»: <number> рядків
-Виконані запити: <query> → <number of results>
+Виконані запити: <query> → <number of results, zero too>
 Не виконано: <query> — <why>; <offset to continue from, if read in part>
 ```
 Write «Не виконано: немає» when everything was run. No conclusions about

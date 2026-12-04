@@ -84,29 +84,28 @@ large unindexed > archive request).
   table file path in the scratchpad. It returns rows verbatim and draws no
   conclusions; you do. Queries under «Не виконано» are not "not found": run
   them again later or list them in «Що лишилося».
-- **Agent files stay out of your context.** When the report has come, work
-  from it; do not read the file again to see the same rows. But if «Збіги»
-  has more rows than the report shows, or the report does not say how many,
-  read that part before you conclude anything. If you need the file, read
-  only up to `## Уся таблиця`
-  (`sed '/^## Уся таблиця/q' <file>`), and search the rest with `grep` for a
+- **Agent files stay out of your context.** Work from the report; do not
+  read the file again to see the same rows. If «Збіги» has more rows than the
+  report shows, or the report does not say how many, read the file before you
+  conclude anything. Whenever you read it, stop at `## Уся таблиця`
+  (`sed '/^## Уся таблиця/q' <file>`) and search the rest with `grep` for a
   name or a year. To keep a file, copy it with a command, not by reading and
   rewriting it.
 - **Split a broad sweep** («all marriages of a surname») into blocks by
-  years, one `index-searcher` each: one agent reads up to 10 queries or 300
-  rows.
+  years, one `index-searcher` each; the limits are in the description of that
+  agent.
 - When a family or surname has **10 or more** index records, or you are
   reconstructing sibships, save the hits from the agent's table as rows with
   `scan-transcribe/scripts/index_writer.py` (schema in
-  `scan-transcribe/references/schema.md`; `Файл` = the scan link `…/3:1:…`,
-  or `індекс: <…/1:1:… link>` when only the index was seen) and run
-  `families.py` on them. Pass the rows to `index_writer.py` with a command
-  that takes them from the file; do not read the table into your context.
-  The file has short links: the command must put
-  `https://www.familysearch.org/ark:/61903/` before `3:1:…` and `1:1:…`.
-  `families.py` catches the anomalies a manual reading misses
-  (one mother under two fathers' names, a father too young for a child).
-  Fewer records can stay in the case note's table.
+  `scan-transcribe/references/schema.md`; `Файл` = the scan link `3:1:…`,
+  or `індекс: 1:1:…` when only the index was seen). Pass the rows with a
+  command that takes them from the file; do not read the table into your
+  context. The script makes the file's short links full; anywhere else
+  (ledger, note, an agent's brief) put `https://www.familysearch.org/ark:/61903/`
+  before them yourself. Then run `families.py` on the rows — it catches the
+  anomalies a manual reading misses (one mother under two fathers' names, a
+  father too young for a child). Fewer records can stay in the case note's
+  table.
 
 ## 3. Read scans — cheapest step that can answer first
 Reading images is the expensive part of a case. Go down this ladder and
@@ -173,21 +172,20 @@ row says «not read»), with a new notes file, up to a full block. Do not
 resume the old agent — its context is already full — and do not read the
 rest yourself. Images only partly legible go to «Що лишилося» for a re-read.
 
-**Exception: the browser was the reason** (screenshots hang, the extension is
-disconnected), or the reader read no new image. Do not start another agent:
-it would fail the same way. Ask the person to restore the Chrome window and
-keep the screen on, and start the new reader only after their answer. This
-holds for `evidence-verifier`, `index-searcher` and `source-scout` too.
-
-**Exception: the site limited requests** (429, results stopped loading). Do
-not start another agent now: it would hit the same limit. Tell the person,
-and continue later or list what is left in «Що лишилося».
-
 **An `index-searcher` or `source-scout` that came back early** («Не
-виконано», «Лишилося», or no report): read its file up to `## Уся таблиця`
-and start a **new** agent with only what is left, and a new file. Within the
-approved plan this needs no new question. The two exceptions above come
-first.
+виконано», «Лишилося», or no report): start a **new** agent with only what is
+left, and a new file. Take what is left from the report; if there is none,
+read the file up to `## Уся таблиця`. Within the approved plan this needs no
+new question.
+
+**Two exceptions, for every agent** (`evidence-verifier` too). Do not start
+another one now, it would fail the same way:
+- **The browser was the reason** (screenshots hang, the extension is
+  disconnected), or a reader read no new image. Ask the person to restore the
+  Chrome window and keep the screen on, and start the new agent only after
+  their answer.
+- **The site limited requests** (429, results stopped loading). Tell the
+  person, and continue later or list what is left in «Що лишилося».
 
 ## 4. Verify — mandatory
 For every claim the answer depends on, and every claim proposed for the
