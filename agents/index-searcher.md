@@ -29,9 +29,12 @@ fresh agent continues more cheaply.
    until every result is read or the block is full.
 2. Read the page with page JavaScript that returns only the fields of the
    visible result rows with their links, without the rest of the page, in one
-   `browser_batch` with the navigation and the wait. If that returns nothing,
-   use `read_page`. Screenshots are not needed for text. Use the search form
-   only when no URL parameter does the job.
+   `browser_batch` with the navigation and the wait. Return an array with one
+   short string per row, not one joined string: a returned string is cut at
+   1000 characters, an array of 100 rows is not. Check that the number of rows
+   matches the page. If the script returns nothing, use `read_page`.
+   Screenshots are not needed for text. Use the search form only when no URL
+   parameter does the job.
 3. Search every surname variant as a separate query, feminine forms too: the
    index does not fold them.
 4. Keep the list of queries with the number of results each one gave,
