@@ -120,8 +120,8 @@ large unindexed > archive request).
   `scan-transcribe/references/schema.md`; `Файл` = the scan link `3:1:…`,
   or `індекс: 1:1:…` when only the index was seen). Pass the rows with a
   command that takes them from the file; do not read the table into your
-  context. The script makes the file's short links full; anywhere else
-  (ledger, note, an agent's brief) put `https://www.familysearch.org/ark:/61903/`
+  context. This script and `ledger.py` make the file's short links full; in a
+  note or an agent's brief put `https://www.familysearch.org/ark:/61903/`
   before them yourself. Then run `families.py` on the rows — it catches the
   anomalies a manual reading misses (one mother under two fathers' names, a
   father too young for a child). Fewer records can stay in the case note's
