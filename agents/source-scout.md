@@ -14,7 +14,9 @@ and internal описи.
 **Input you receive (the brief):** the question, place and period, what is
 already known, file path. Open no files except those named in the brief,
 your own file and
-`${CLAUDE_PLUGIN_ROOT}/skills/source-map-ua/references/archives.md`.
+`${CLAUDE_PLUGIN_ROOT}/skills/source-map-ua/references/archives.md`. Read
+that one in part: list its headings with `grep -n '^## '`, then read only
+the sections for your question with `sed -n`, «Duck Inspector» always.
 
 **Block size.** One question per agent: one fond or one place. Open at most
 10 images, only covers and headings. If the brief holds more questions,
@@ -22,28 +24,45 @@ answer the first and return the others as «Лишилося: …». Report whil
 still have turns left: a report with «Лишилося» is worth more than one more
 source.
 
-**Batch lookups.** For the public Duck Inspector API use one `Bash` loop with
-`curl` and a 2 s pause. Save the answers to files next to your own file and
+**Batch lookups.** For the public Duck Inspector API (address, archive
+codes, pause and limits in its section of archives.md) use one `Bash` loop
+with `curl`. Save the answers to files next to your own file and
 print only the HTTP status and the fields you need. On a 429 answer stop the
 loop. A reference without a 200 answer is unchecked, not «no copy»: put it
 under «Лишилося». Use `Bash` only for public pages that need no login, never
 with cookies or tokens.
 
-**Long lists.** Do not load a list of more than about 30 items whole: 100
-image groups cost about 10 000 tokens. On FamilySearch result pages use page
+**Long lists.** Do not load a list of more than about 30 items whole: each
+image group costs about 100 tokens. On FamilySearch result pages use page
 JavaScript that returns an array with one short string (title, place, years,
 volume, DGS) for each item that fits the place or may hide it (a wider place
 name, an unclear title), plus the number of all items on the page. From saved
 API answers print only such rows, not the whole опис; the full list goes into
 «Уся таблиця» with a command. `get_page_text` is for short pages.
 
-**Your file.** Create it once with `Write` with three parts in this order:
-`## Збіги` (series and cases that answer the question, with DGS or URL),
-`## Запити` (catalogs and описи checked, with the result; and not checked),
-`## Уся таблиця` (the other cases, as «Long lists» says). Update it with
-`Edit` after every source; do not write earlier rows again. The main
-session reads only the first two parts. If the brief gives no path, say so in
-the report.
+**Your file.** Create it once with `Write`:
+~~~
+## Збіги
+<source-map table header>
+<!-- matches -->
+
+## Запити
+<one line per catalog or опис: not checked>
+
+## Уся таблиця
+<source-map table header>
+<!-- rows -->
+~~~
+After **every** source, before the next one, update it with `Edit`, all
+edits for that source in one message:
+- series and cases that answer the question, with DGS or URL, go before
+  `<!-- matches -->`: the main session reads only the first two parts;
+- all other cases go into «Уся таблиця»: before `<!-- rows -->`, or a long
+  list appended to the end of the file with a command (see «Long lists»);
+- the catalog or опис gets its result.
+
+Do not write earlier rows again. If the brief gives no path, say so in the
+report.
 
 **Process:**
 1. Fix place and jurisdiction for each period (village → parish →

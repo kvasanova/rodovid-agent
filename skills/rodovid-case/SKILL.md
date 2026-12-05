@@ -79,8 +79,9 @@ affected claims stay at a lower level.
   top-level notes of the one named, once each; look into other notes with
   `grep` for a name or a year, not whole. If the question names no place or
   branch («що далі?», «як швидше виростити дерево?»), do not read every
-  note: read only the «Що лишилося» section of each
-  (`sed -n '/^## Що лишилося/,/^## /p' <note>`) and the open issues, propose
+  note: read only the «Що лишилося» section of all of them in one command
+  (`awk 'FNR==1{p=0; print "== " FILENAME} /^## /{p=/^## Що лишилося/} p' <notes>`)
+  and the open issues, propose
   the next steps, and read a full note once the person picks one. In one
   session, reading every village's notes at the start cost about 35 thousand
   tokens.
@@ -137,9 +138,9 @@ stop at the first step that answers the question (details in
    archives.md) — it gives entry numbers to open directly and an
    independent reading.
 1. **Titles before images.** Identify a case from the archive опис,
-   catalog titles and finding aids (`source-scout`, typed text; one fond or
-   one place per agent, with a file path in the brief). Do not open a film
-   just to learn which regiment or parish it is.
+   catalog titles and finding aids (`source-scout`, typed text; the limits
+   are in the agent's description; give a file path in the brief). Do not
+   open a film just to learn which regiment or parish it is.
 2. **Map before reading.** In a large unindexed case, find the section
    first: cover pages, the summary table of sotnias or parishes, and the
    order of sections in the same series for a neighbouring year. Read
@@ -194,7 +195,8 @@ rest yourself. Images only partly legible go to «Що лишилося» for a 
 **An `index-searcher` or `source-scout` that came back early** («Не
 виконано», «Лишилося», or no report): start a **new** agent with only what is
 left, and a new file. Take what is left from the report; if there is none,
-read the file up to `## Уся таблиця`. Within the approved plan this needs no
+read the file as «Agent files stay out of your context» says. Within the
+approved plan this needs no
 new question.
 
 **Two exceptions, for every agent** (`evidence-verifier` too). Do not start
@@ -239,8 +241,7 @@ waiting, and say roughly how long it takes (about 2–3 minutes per scan).
 
 **Asking the person** to settle a same-model agreement. Ask only about the
 records the conclusion rests on, and never ask them to read old handwriting
-from nothing. Show the saved fragment («Фрагмент» in the verifier's or the
-reader's report; see «Showing an entry»), the scan link and, next to it, the transcription of the decisive
+from nothing. Show the entry as «Showing an entry» says, with the decisive
 words line by line, in the spelling of the record, with unsure words marked
 (?). Ask whether each line matches; where two readings differ, show both and
 ask which one fits, or neither. A clear yes → `confirmed`, `checked_by`

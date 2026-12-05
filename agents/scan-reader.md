@@ -64,8 +64,8 @@ Put the full transcription of each match into «records found»: if you are cut
 off, this file is all that is left of your work. If the brief gives no path,
 say so in the report and keep the list in your messages instead.
 
-**Fragments.** For every matching entry set `save_to_disk: true` on the
-`zoom` you read its names and numbers from: no extra zoom. If the entry needs
+**Fragments.** Set `save_to_disk: true` on the `zoom` you read the entry's
+names and numbers from: no extra zoom. If the entry needs
 several zooms, save the one with the name and the age or date. Put the path
 into the notes row and into the report («Фрагмент» column). The person checks
 your reading against these crops, and the main session shows them instead of
