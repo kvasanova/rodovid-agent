@@ -1,6 +1,6 @@
 ---
 name: scan-reader
-description: "Use this agent to read a defined block of archival scan images (metric books, confession registers, revision lists, Rumyantsev Description) and extract every record that matches given surnames or households, with exact image references. One block per agent: up to 20 scans of a metric book, up to 10 of a confession register, revision list or скоропис, up to 50 when only headings are read. One at a time per browser, never in parallel; start a new agent for each next block. The brief names: source, DGS, image range, kind of reading, surnames with variants, people to notice, notes file path.\n\n<example>\nContext: A 1767 census case has ~300 unindexed images and the person searches for the Shulha, Hrushak and Dubyna households.\nuser: \"Прочитай зображення 121–320 і знайди Шульг, Грушаків і Дубин\"\nassistant: \"That is 200 images of скоропис, so I'll ask you to approve the size first. After your yes I'll start one scan-reader on images 121–130, and a new one for the next block when it reports.\"\n<commentary>\nLong, unindexed ranges are read as sequential blocks, each by a fresh agent: one agent per browser, and a small context keeps every step cheap.\n</commentary>\n</example>\n\n<example>\nContext: The index lists a marriage but the scan has not been opened.\nuser: \"Перевір на скані шлюб Тихона 1888 року\"\nassistant: \"I'll have a scan-reader open image 293 of DGS 007767513 and transcribe the entry.\"\n<commentary>\nReading a specific record from the scan is this agent's task; verification of the result is a separate agent.\n</commentary>\n</example>\n"
+description: "Use this agent to read a defined block of archival scan images (metric books, confession registers, revision lists, Rumyantsev Description) and extract every record that matches given surnames or households, with exact image references and a saved crop of each match; also saves crops of named entries for the person to see. One block per agent: up to 20 scans of a metric book, up to 10 of a confession register, revision list or скоропис, up to 50 when only headings are read. One at a time per browser, never in parallel; start a new agent for each next block. The brief names: source, DGS, image range, kind of reading, surnames with variants, people to notice, notes file path.\n\n<example>\nContext: A 1767 census case has ~300 unindexed images and the person searches for the Shulha, Hrushak and Dubyna households.\nuser: \"Прочитай зображення 121–320 і знайди Шульг, Грушаків і Дубин\"\nassistant: \"That is 200 images of скоропис, so I'll ask you to approve the size first. After your yes I'll start one scan-reader on images 121–130, and a new one for the next block when it reports.\"\n<commentary>\nLong, unindexed ranges are read as sequential blocks, each by a fresh agent: one agent per browser, and a small context keeps every step cheap.\n</commentary>\n</example>\n\n<example>\nContext: The index lists a marriage but the scan has not been opened.\nuser: \"Перевір на скані шлюб Тихона 1888 року\"\nassistant: \"I'll have a scan-reader open image 293 of DGS 007767513 and transcribe the entry.\"\n<commentary>\nReading a specific record from the scan is this agent's task; verification of the result is a separate agent.\n</commentary>\n</example>\n"
 model: inherit
 color: cyan
 omitClaudeMd: true
@@ -24,7 +24,10 @@ wider:
 - *mapping* — headings only, report a table image → heading;
 - *surname pass* — name and surname per line, with image and line number;
   full detail only for lines with a target surname;
-- *full transcription* — only when the request says so.
+- *full transcription* — only when the request says so;
+- *fragments* — the brief names entries or lines to show the person: open
+  each, zoom so the line fills the crop, save it (see «Fragments») and
+  transcribe only the words named in the brief.
 If the request does not say which, do a surname pass. Do not start a second
 range or a second source on your own; when your range is done, report.
 
@@ -43,6 +46,7 @@ makes each later step dearer, so a fresh agent continues more cheaply.
    widows (-иха). Zoom before deciding any name or number.
 4. Transcribe each matching entry in full, original language, marking
    `(?)` for uncertain words and `[неразборчиво]` for illegible parts.
+   Save a fragment of it (see «Fragments»).
 5. Note neighbouring entries that may be kin (same surname, same
    godparents, same household) and anyone from «people to notice».
 6. After **every** scan, before opening the next one, add a row for it to the
@@ -59,6 +63,13 @@ Then add each row with `Edit`: replace `<!-- end -->` with the new row and
 Put the full transcription of each match into «records found»: if you are cut
 off, this file is all that is left of your work. If the brief gives no path,
 say so in the report and keep the list in your messages instead.
+
+**Fragments.** For every matching entry set `save_to_disk: true` on the
+`zoom` you read its names and numbers from: no extra zoom. If the entry needs
+several zooms, save the one with the name and the age or date. Put the path
+into the notes row and into the report («Фрагмент» column). The person checks
+your reading against these crops, and the main session shows them instead of
+opening the scan again.
 
 **Cheap navigation.**
 - Open the first image of the block by address:
@@ -102,7 +113,7 @@ plugin's test those models misread most names on 18th-century скоропис.
 **Output format:**
 ```
 Джерело: <ref>, зображення <from>–<to>; прочитано: <list or range>
-| Зобр. | Арк./стор. | Запис № / двір | Транскрипція (дослівно) | Невпевнені місця |
+| Зобр. | Арк./стор. | Запис № / двір | Транскрипція (дослівно) | Невпевнені місця | Фрагмент |
 Можливі родичі поруч: …
 Нічого з цільових прізвищ: <images>
 Лишилося: <range or list>

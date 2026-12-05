@@ -53,7 +53,15 @@ affected claims stay at a lower level.
   whole context; an agent starts with an almost empty one. The main session
   plans, briefs the agents, reasons, and writes the ledger and the note. It
   opens the browser itself only for approved changes in the tree, and when
-  the person asks to be shown something or to look at one place together.
+  the person asks to look at one place together, live.
+- **Showing an entry.** When the person asks to see entries, send the saved
+  fragments («Фрагмент» in the `scan-reader` or `evidence-verifier` report)
+  with the transcription and the scan link; do not open the scan yourself.
+  Send the files without reading them first: the reader's transcription is
+  your text. For an entry with no saved fragment, start one `scan-reader`
+  with the kind of reading *fragments*: image, entry or line, and which words
+  to show. In one session, cropping three scans in the main session cost
+  about 40 thousand tokens of context.
 - **Levels.** Only підтверджено / ймовірно / гіпотеза / не знайдено.
   «Підтверджено» needs a blind second reading by a different model than the
   first (evidence-verifier), or by the person. One reading, however clear,
@@ -65,6 +73,17 @@ affected claims stay at a lower level.
   list what is already established, what was rejected, and decisions the
   person made (e.g. "закрито: не шукати жіночі лінії"). Do not re-open
   closed questions unless asked.
+- **Read only the notes the question is about.** Notes are read in full
+  at every start, so each extra note costs its whole length for the rest of
+  the session. If the project has a folder per place or branch, read the
+  top-level notes of the one named, once each; look into other notes with
+  `grep` for a name or a year, not whole. If the question names no place or
+  branch («що далі?», «як швидше виростити дерево?»), do not read every
+  note: read only the «Що лишилося» section of each
+  (`sed -n '/^## Що лишилося/,/^## /p' <note>`) and the open issues, propose
+  the next steps, and read a full note once the person picks one. In one
+  session, reading every village's notes at the start cost about 35 thousand
+  tokens.
 - Restate the research question in one line: who, what link, which
   place and period. If two readings are possible, ask once.
 - Create the task list with these stages: source map → search → read →
@@ -220,8 +239,8 @@ waiting, and say roughly how long it takes (about 2–3 minutes per scan).
 
 **Asking the person** to settle a same-model agreement. Ask only about the
 records the conclusion rests on, and never ask them to read old handwriting
-from nothing. Show the saved fragment («Фрагмент: …» in the verifier's
-report), the scan link and, next to it, the transcription of the decisive
+from nothing. Show the saved fragment («Фрагмент» in the verifier's or the
+reader's report; see «Showing an entry»), the scan link and, next to it, the transcription of the decisive
 words line by line, in the spelling of the record, with unsure words marked
 (?). Ask whether each line matches; where two readings differ, show both and
 ask which one fits, or neither. A clear yes → `confirmed`, `checked_by`
@@ -270,9 +289,9 @@ records are `гіпотеза` with both readings; index-only claims are at most
       `families.py`.
 - [ ] Every scan citation (DGS, image, entry) was copied from the viewer in
       this session by an agent or checked by the verifier.
-- [ ] Searching, reading and verifying were done by agents; the main session
-      used the browser only for approved tree changes and for showing the
-      person something.
+- [ ] Searching, reading, verifying and cropping fragments were done by
+      agents; the main session used the browser only for approved tree
+      changes and for looking at a place together with the person.
 - [ ] Only your own browser tabs were closed; no two agents shared the
       browser.
 - [ ] "Not found" statements name where it was searched and whether that
