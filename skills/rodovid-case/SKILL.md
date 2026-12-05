@@ -2,7 +2,7 @@
 name: rodovid-case
 description: "This skill should be used for any multi-step family-history research in Ukrainian / Russian-Empire records: tracing an ancestor, a surname line or a village, answering \"who was the father of …\", or continuing a research case from earlier notes. It orchestrates the source map, index search, scan reading, verification, evidence ledger, case notes, tree updates and archive requests. Trigger on \"досліди рід\", \"досліди гілку\", \"знайди батька\", \"хто батьки\", \"продовжимо дослідження\", \"родовід\", \"генеалогія\", \"шукаю предків\", \"простеж лінію\", \"research my ancestor\", \"trace the family\".\n"
 metadata:
-  version: "0.6.1-kvas.1"
+  version: "0.6.1-kvas.2"
 ---
 
 # Running a genealogy research case
@@ -53,7 +53,15 @@ affected claims stay at a lower level.
   whole context; an agent starts with an almost empty one. The main session
   plans, briefs the agents, reasons, and writes the ledger and the note. It
   opens the browser itself only for approved changes in the tree, and when
-  the person asks to be shown something or to look at one place together.
+  the person asks to look at one place together, live.
+- **Showing an entry.** When the person asks to see entries, send the saved
+  fragments («Фрагмент» in the `scan-reader` or `evidence-verifier` report)
+  with the transcription and the scan link; do not open the scan yourself.
+  Send the files without reading them first: the reader's transcription is
+  your text. For an entry with no saved fragment, start one `scan-reader`
+  with the kind of reading *fragments*: image, entry or line, and which words
+  to show. In one session, cropping three scans in the main session cost
+  about 40 thousand tokens of context.
 - **Levels.** Only підтверджено / ймовірно / гіпотеза / не знайдено.
   «Підтверджено» needs a blind second reading by a different model than the
   first (evidence-verifier), or by the person. One reading, however clear,
@@ -65,6 +73,18 @@ affected claims stay at a lower level.
   list what is already established, what was rejected, and decisions the
   person made (e.g. "закрито: не шукати жіночі лінії"). Do not re-open
   closed questions unless asked.
+- **Read only the notes the question is about.** Notes are read in full
+  at every start, so each extra note costs its whole length for the rest of
+  the session. If the project has a folder per place or branch, read the
+  top-level notes of the one named, once each; look into other notes with
+  `grep` for a name or a year, not whole. If the question names no place or
+  branch («що далі?», «як швидше виростити дерево?»), do not read every
+  note: read only the «Що лишилося» section of all of them in one command
+  (`awk 'FNR==1{p=0; print "== " FILENAME} /^## /{p=/^## Що лишилося/} p' <notes>`)
+  and the open issues, propose
+  the next steps, and read a full note once the person picks one. In one
+  session, reading every village's notes at the start cost about 35 thousand
+  tokens.
 - Restate the research question in one line: who, what link, which
   place and period. If two readings are possible, ask once.
 - Create the task list with these stages: source map → search → read →
@@ -84,14 +104,28 @@ large unindexed > archive request).
   table file path in the scratchpad. It returns rows verbatim and draws no
   conclusions; you do. Queries under «Не виконано» are not "not found": run
   them again later or list them in «Що лишилося».
+- **Agent files stay out of your context.** Work from the report; do not
+  read the file again to see the same rows. If «Збіги» has more rows than the
+  report shows, or the report does not say how many, read the file before you
+  conclude anything. Whenever you read it, stop at `## Уся таблиця`
+  (`sed '/^## Уся таблиця/q' <file>`) and search the rest with `grep` for a
+  name or a year. To keep a file, copy it with a command, not by reading and
+  rewriting it.
+- **Split a broad sweep** («all marriages of a surname») into blocks by
+  years, one `index-searcher` each; the limits are in the description of that
+  agent.
 - When a family or surname has **10 or more** index records, or you are
   reconstructing sibships, save the hits from the agent's table as rows with
   `scan-transcribe/scripts/index_writer.py` (schema in
-  `scan-transcribe/references/schema.md`; `Файл` = the scan link `…/3:1:…`,
-  or `індекс: <…/1:1:… link>` when only the index was seen) and run
-  `families.py` on them — it catches the anomalies a manual reading misses
-  (one mother under two fathers' names, a father too young for a child).
-  Fewer records can stay in the case note's table.
+  `scan-transcribe/references/schema.md`; `Файл` = the scan link `3:1:…`,
+  or `індекс: 1:1:…` when only the index was seen). Pass the rows with a
+  command that takes them from the file; do not read the table into your
+  context. This script and `ledger.py` make the file's short links full; in a
+  note or an agent's brief put `https://www.familysearch.org/ark:/61903/`
+  before them yourself. Then run `families.py` on the rows — it catches the
+  anomalies a manual reading misses (one mother under two fathers' names, a
+  father too young for a child). Fewer records can stay in the case note's
+  table.
 
 ## 3. Read scans — cheapest step that can answer first
 Reading images is the expensive part of a case. Go down this ladder and
@@ -104,7 +138,8 @@ stop at the first step that answers the question (details in
    archives.md) — it gives entry numbers to open directly and an
    independent reading.
 1. **Titles before images.** Identify a case from the archive опис,
-   catalog titles and finding aids (`source-scout`, typed text). Do not
+   catalog titles and finding aids (`source-scout`, typed text; the limits
+   are in the agent's description; give a file path in the brief). Do not
    open a film just to learn which regiment or parish it is.
 2. **Map before reading.** In a large unindexed case, find the section
    first: cover pages, the summary table of sotnias or parishes, and the
@@ -157,14 +192,21 @@ row says «not read»), with a new notes file, up to a full block. Do not
 resume the old agent — its context is already full — and do not read the
 rest yourself. Images only partly legible go to «Що лишилося» for a re-read.
 
-**Exception: the browser was the reason** (screenshots hang, the extension is
-disconnected), or the reader read no new image. Do not start another agent:
-it would fail the same way. Ask the person to restore the Chrome window and
-keep the screen on, and start the new reader only after their answer. This
-holds for `evidence-verifier` and `index-searcher` too.
+**An `index-searcher` or `source-scout` that came back early** («Не
+виконано», «Лишилося», or no report): start a **new** agent with only what is
+left, and a new file. Take what is left from the report; if there is none,
+read the file as «Agent files stay out of your context» says. Within the
+approved plan this needs no
+new question.
 
-**An `index-searcher` that came back without a report:** read its table file
-and start a new one with only the queries that were not run.
+**Two exceptions, for every agent** (`evidence-verifier` too). Do not start
+another one now, it would fail the same way:
+- **The browser was the reason** (screenshots hang, the extension is
+  disconnected), or a reader read no new image. Ask the person to restore the
+  Chrome window and keep the screen on, and start the new agent only after
+  their answer.
+- **The site limited requests** (429, results stopped loading). Tell the
+  person, and continue later or list what is left in «Що лишилося».
 
 ## 4. Verify — mandatory
 For every claim the answer depends on, and every claim proposed for the
@@ -199,8 +241,7 @@ waiting, and say roughly how long it takes (about 2–3 minutes per scan).
 
 **Asking the person** to settle a same-model agreement. Ask only about the
 records the conclusion rests on, and never ask them to read old handwriting
-from nothing. Show the saved fragment («Фрагмент: …» in the verifier's
-report), the scan link and, next to it, the transcription of the decisive
+from nothing. Show the entry as «Showing an entry» says, with the decisive
 words line by line, in the spelling of the record, with unsure words marked
 (?). Ask whether each line matches; where two readings differ, show both and
 ask which one fits, or neither. A clear yes → `confirmed`, `checked_by`
@@ -249,9 +290,9 @@ records are `гіпотеза` with both readings; index-only claims are at most
       `families.py`.
 - [ ] Every scan citation (DGS, image, entry) was copied from the viewer in
       this session by an agent or checked by the verifier.
-- [ ] Searching, reading and verifying were done by agents; the main session
-      used the browser only for approved tree changes and for showing the
-      person something.
+- [ ] Searching, reading, verifying and cropping fragments were done by
+      agents; the main session used the browser only for approved tree
+      changes and for looking at a place together with the person.
 - [ ] Only your own browser tabs were closed; no two agents shared the
       browser.
 - [ ] "Not found" statements name where it was searched and whether that
