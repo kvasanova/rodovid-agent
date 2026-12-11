@@ -10,10 +10,11 @@ from __future__ import annotations
 import difflib
 import sys
 
-try:
-    sys.stdout.reconfigure(errors='replace')
-except Exception:
-    pass
+for _stream in (sys.stdout, sys.stderr):
+    try:  # a Windows console defaults to cp1252, which cannot print Cyrillic
+        _stream.reconfigure(encoding="utf-8", errors="replace")
+    except (AttributeError, ValueError):
+        pass
 import glob
 import json
 import os

@@ -18,7 +18,8 @@ from collections import Counter, defaultdict
 
 from rodovid_common import expand_paths, iter_records
 
-signal.signal(signal.SIGPIPE, signal.SIG_DFL)
+if hasattr(signal, "SIGPIPE"):  # absent on Windows
+    signal.signal(signal.SIGPIPE, signal.SIG_DFL)
 
 REQUIRED = {
     "birth": ["Церковь", "№ (м)", "№ (ж)", "Дата рождения", "Месяц", "Имя", "Пол",

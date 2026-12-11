@@ -16,7 +16,8 @@ from collections import defaultdict
 
 from rodovid_common import iter_records, norm
 
-signal.signal(signal.SIGPIPE, signal.SIG_DFL)
+if hasattr(signal, "SIGPIPE"):  # absent on Windows
+    signal.signal(signal.SIGPIPE, signal.SIG_DFL)
 
 MONTHS = ["январь", "февраль", "март", "апрель", "май", "июнь", "июль", "август",
           "сентябрь", "октябрь", "ноябрь", "декабрь"]

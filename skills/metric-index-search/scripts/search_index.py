@@ -24,7 +24,8 @@ import sys
 from rodovid_common import (has_given, has_patronymic, iter_records,
                             match_surname, role_cells)
 
-signal.signal(signal.SIGPIPE, signal.SIG_DFL)
+if hasattr(signal, "SIGPIPE"):  # absent on Windows
+    signal.signal(signal.SIGPIPE, signal.SIG_DFL)
 
 KIND_ALIASES = {"birth": "birth", "births": "birth", "народження": "birth",
                 "marriage": "marriage", "шлюби": "marriage", "шлюб": "marriage",

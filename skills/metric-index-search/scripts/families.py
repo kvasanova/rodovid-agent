@@ -25,7 +25,8 @@ from rodovid_common import (canon_given, canon_patronymic, iter_records, match_s
 
 from rodovid_common import NAME_CANON
 
-signal.signal(signal.SIGPIPE, signal.SIG_DFL)
+if hasattr(signal, "SIGPIPE"):  # absent on Windows
+    signal.signal(signal.SIGPIPE, signal.SIG_DFL)
 KNOWN_NAMES = set(NAME_CANON.values())
 
 PLACE_RE = re.compile(r"\b(г\.|гор\.|города|села|с\.|деревни|хутора|из|уезда|губернии)\s+\S+", re.I)
