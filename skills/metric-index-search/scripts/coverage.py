@@ -10,14 +10,11 @@ missing church means the index cannot answer the question.
 from __future__ import annotations
 
 import argparse
-import signal
 import sys
 from collections import defaultdict
 
 from rodovid_common import iter_records, norm
 
-if hasattr(signal, "SIGPIPE"):  # absent on Windows
-    signal.signal(signal.SIGPIPE, signal.SIG_DFL)
 
 MONTHS = ["январь", "февраль", "март", "апрель", "май", "июнь", "июль", "август",
           "сентябрь", "октябрь", "ноябрь", "декабрь"]
